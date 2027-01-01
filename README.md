@@ -1,4 +1,4 @@
-# The physics of staying upright
+# The science of staying upright
 
 How your body catches a fall, why aging makes it harder, and the mathematics that links the two: two animated films, six interactive demos, and a full write-up with proofs.
 
