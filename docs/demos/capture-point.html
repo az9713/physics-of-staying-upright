@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What is the capture point?</title><link rel="stylesheet" href="../assets/demo.css"></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="context-stroke"/></marker></defs></svg><main><a href="../index.html">All films and demos</a><h1>What is the capture point?</h1><p>A body is moving forward. You choose where its foot lands. Only one spot brings it to rest: the capture point.</p><table><tr><th>x, v</th><td>position and velocity of the center of gravity (CG), measured forward from the ankle</td></tr><tr><th>ξ (ksi)</th><td>capture point, in cm ahead of the ankle: where the fall is heading. ξ = x + v/ω</td></tr><tr><th>ω (omega)</th><td>√(g/h), the tipping rate. About 3.13 per second for a CG 1 m high</td></tr></table><div class="panel">
+<div class="bt"><button data-o="-10">Foot 10 cm short</button><button data-o="0">Foot on capture point</button><button data-o="10">Foot 10 cm beyond</button></div>
+<div class="r"><label for="s">Forward speed, v</label><input id="s" type="range" min="40" max="130" step="5" value="100"><span id="so"></span></div>
+<svg viewBox="0 0 680 290" role="img"><title>Center of gravity, its shadow, and the capture point</title>
+<line x1="20" x2="660" y1="222" y2="222" stroke="var(--p)"/><line id="leg" y2="222" y1="70" stroke="var(--p)" stroke-width="6" stroke-linecap="round"/><line id="dr" y1="84" y2="222" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line id="va" y1="70" y2="70" stroke="#1D9E75" stroke-width="3" marker-end="url(#arrow)"/><circle id="m" cy="70" r="14" fill="#1D9E75"/><text class="th" id="ml" y="44" text-anchor="middle">CG</text>
+<line id="br" y1="234" y2="234" stroke="#7F77DD" stroke-width="3"/><circle id="sh" cy="222" r="6" fill="#1D9E75"/><circle id="cp" cy="222" r="9" fill="none" stroke="#7F77DD" stroke-width="3"/>
+<circle cx="30" cy="268" r="6" fill="#1D9E75"/><text class="ts" x="44" y="272">CG shadow, x</text><circle cx="196" cy="268" r="7" fill="none" stroke="#7F77DD" stroke-width="3"/><text class="ts" x="212" y="272">Capture point, ξ = x + v/ω</text><line x1="400" x2="428" y1="268" y2="268" stroke="#7F77DD" stroke-width="3"/><text class="ts" x="436" y="272">Gap, v/ω</text></svg>
+<p class="say" id="o" aria-live="polite"></p>
+<script>
+const W=Math.sqrt(9.81),$=i=>document.getElementById(i),X=u=>Math.max(16,Math.min(664,130+u*6));let raf=0;
+function put(x,v,p){const q=x+v/W,a=X(x),c=X(q);$('m').setAttribute('cx',a);$('sh').setAttribute('cx',a);$('cp').setAttribute('cx',c);$('ml').setAttribute('x',a);
+for(const[i,k,z]of[['leg','x1',a],['leg','x2',X(p)],['dr','x1',a],['dr','x2',a],['br','x1',a],['br','x2',c]])$(i).setAttribute(k,z);
+const g=Math.sign(v);$('va').setAttribute('opacity',Math.abs(v)>4&&a>50&&a<620?1:0);$('va').setAttribute('x1',a+g*16);$('va').setAttribute('x2',a+g*(20+Math.abs(v)*.3))}
+function rest(){cancelAnimationFrame(raf);const v=+$('s').value;$('so').textContent=v+' cm/s';put(0,v,0);$('o').textContent='v/ω = '+(v/W).toFixed(1)+' cm. Now choose where the foot lands.'}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{cancelAnimationFrame(raf);const o=+b.dataset.o,v0=+$('s').value,p=v0/W+o,A=-o/2,B=-p-A;$('o').textContent='\u00a0';let s;
+const f=n=>{s=s??n;const t=(n-s)/2500,e=Math.exp(W*t),x=p+A*e+B/e,v=W*(A*e-B/e);put(x,v,p);if(t>=1.8||x>92||x<-20){$('o').textContent=o==0?'Comes to rest directly over the foot.':o<0?'Passes over the foot and keeps falling forward.':'Stops short of the foot and falls back.';return}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)});
+$('s').oninput=rest;rest();
+</script></div></main></body></html>
