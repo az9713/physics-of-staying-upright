@@ -2,7 +2,7 @@
 
 How your body catches a fall, why aging makes it harder, and the mathematics that links the two: two animated films, six interactive demos, and a full write-up with proofs.
 
-**[Open the site: films, demos and proofs](https://az9713.github.io/physics-of-staying-upright/docs/)**
+**[Open the site: films, demos and proofs](https://az9713.github.io/science-of-staying-upright/docs/)**
 
 ## Watch the films
 
@@ -10,27 +10,27 @@ Click a preview to play the film with sound.
 
 ### 1. The race to stay upright (2 min, for everyone)
 
-[![The same push twice: a quick step catches the fall, a slow step does not](docs/previews/the-race-to-stay-upright.gif)](https://az9713.github.io/physics-of-staying-upright/docs/#the-race-to-stay-upright)
+[![The same push twice: a quick step catches the fall, a slow step does not](docs/previews/the-race-to-stay-upright.gif)](https://az9713.github.io/science-of-staying-upright/docs/#the-race-to-stay-upright)
 
 No equations. An animated person acts out balance, the push, reaction time and the catching step.
-[Play](https://az9713.github.io/physics-of-staying-upright/docs/#the-race-to-stay-upright) · [Video file](docs/videos/the-race-to-stay-upright.mp4)
+[Play](https://az9713.github.io/science-of-staying-upright/docs/#the-race-to-stay-upright) · [Video file](docs/videos/the-race-to-stay-upright.mp4)
 
 ### 2. The physics of staying upright (4 min 48 s, for science students)
 
-[![Deriving how the capture point moves, step by step](docs/previews/the-physics-of-staying-upright.gif)](https://az9713.github.io/physics-of-staying-upright/docs/#the-physics-of-staying-upright)
+[![Deriving how the capture point moves, step by step](docs/previews/the-physics-of-staying-upright.gif)](https://az9713.github.io/science-of-staying-upright/docs/#the-physics-of-staying-upright)
 
 The same story with symbols, derivations, nerve and muscle physiology, and fall risk.
-[Play](https://az9713.github.io/physics-of-staying-upright/docs/#the-physics-of-staying-upright) · [Video file](docs/videos/the-physics-of-staying-upright.mp4)
+[Play](https://az9713.github.io/science-of-staying-upright/docs/#the-physics-of-staying-upright) · [Video file](docs/videos/the-physics-of-staying-upright.mp4)
 
 ## Read the science and the math
 
-**[The science and math of staying upright](https://az9713.github.io/physics-of-staying-upright/docs/science.html)** covers the physics, the physiology with sources, and complete proofs of every formula in the films.
+**[The science and math of staying upright](https://az9713.github.io/science-of-staying-upright/docs/science.html)** covers the physics, the physiology with sources, and complete proofs of every formula in the films.
 
 ## Try the demos
 
 <table>
-<tr><td width="33%" valign="top"><a href="https://az9713.github.io/physics-of-staying-upright/docs/demos/capture-point.html"><img src="docs/previews/capture-point.png" alt="What is the capture point?"><br><b>What is the capture point?</b></a><br>Choose where the foot lands</td><td width="33%" valign="top"><a href="https://az9713.github.io/physics-of-staying-upright/docs/demos/chase.html"><img src="docs/previews/chase.png" alt="Capture point vs. foot pressure"><br><b>Capture point vs. foot pressure</b></a><br>Scrub through a push</td><td width="33%" valign="top"><a href="https://az9713.github.io/physics-of-staying-upright/docs/demos/push-recovery.html"><img src="docs/previews/push-recovery.png" alt="Push recovery lab"><br><b>Push recovery lab</b></a><br>Change delay, muscle and push size</td></tr>
-<tr><td width="33%" valign="top"><a href="https://az9713.github.io/physics-of-staying-upright/docs/demos/body-and-physics.html"><img src="docs/previews/body-and-physics.png" alt="The push, drawn on a body"><br><b>The push, drawn on a body</b></a><br>Any two deficits tip it</td><td width="33%" valign="top"><a href="https://az9713.github.io/physics-of-staying-upright/docs/demos/fall-risk.html"><img src="docs/previews/fall-risk.png" alt="From body to fall risk"><br><b>From body to fall risk</b></a><br>Age each tissue separately</td><td width="33%" valign="top"><a href="https://az9713.github.io/physics-of-staying-upright/docs/demos/cell-to-fall.html"><img src="docs/previews/cell-to-fall.png" alt="From chemistry to a fall"><br><b>From chemistry to a fall</b></a><br>Three routes, one page</td></tr>
+<tr><td width="33%" valign="top"><a href="https://az9713.github.io/science-of-staying-upright/docs/demos/capture-point.html"><img src="docs/previews/capture-point.png" alt="What is the capture point?"><br><b>What is the capture point?</b></a><br>Choose where the foot lands</td><td width="33%" valign="top"><a href="https://az9713.github.io/science-of-staying-upright/docs/demos/chase.html"><img src="docs/previews/chase.png" alt="Capture point vs. foot pressure"><br><b>Capture point vs. foot pressure</b></a><br>Scrub through a push</td><td width="33%" valign="top"><a href="https://az9713.github.io/science-of-staying-upright/docs/demos/push-recovery.html"><img src="docs/previews/push-recovery.png" alt="Push recovery lab"><br><b>Push recovery lab</b></a><br>Change delay, muscle and push size</td></tr>
+<tr><td width="33%" valign="top"><a href="https://az9713.github.io/science-of-staying-upright/docs/demos/body-and-physics.html"><img src="docs/previews/body-and-physics.png" alt="The push, drawn on a body"><br><b>The push, drawn on a body</b></a><br>Any two deficits tip it</td><td width="33%" valign="top"><a href="https://az9713.github.io/science-of-staying-upright/docs/demos/fall-risk.html"><img src="docs/previews/fall-risk.png" alt="From body to fall risk"><br><b>From body to fall risk</b></a><br>Age each tissue separately</td><td width="33%" valign="top"><a href="https://az9713.github.io/science-of-staying-upright/docs/demos/cell-to-fall.html"><img src="docs/previews/cell-to-fall.png" alt="From chemistry to a fall"><br><b>From chemistry to a fall</b></a><br>Three routes, one page</td></tr>
 </table>
 
 ## The model in one minute
