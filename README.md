@@ -26,6 +26,10 @@ The same story with symbols, derivations, nerve and muscle physiology, and fall 
 
 **[The science and math of staying upright](https://az9713.github.io/science-of-staying-upright/docs/science.html)** covers the physics, the physiology with sources, and complete proofs of every formula in the films.
 
+**[Inside the muscle: the biology, from zero](https://az9713.github.io/science-of-staying-upright/docs/biology.html)** follows one push from nerve signal to single molecules and back to the foot. It is interactive and explains each term before using it.
+
+[![A sarcomere, the smallest working link of muscle, pulling during a push](docs/previews/biology.png)](https://az9713.github.io/science-of-staying-upright/docs/biology.html)
+
 ## Try the demos
 
 <table>

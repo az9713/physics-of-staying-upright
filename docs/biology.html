@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside the muscle: the biology, from zero</title><meta name="description" content="How a nerve signal becomes a push from the foot. No biology background needed."><link rel="stylesheet" href="assets/demo.css">
+<style>main{max-width:860px}h2{font-size:26px;margin-top:52px;border-top:2px solid var(--b);padding-top:24px}h3{font-size:19px;margin:28px 0 6px}.lead{font-size:19px}figure{margin:22px 0;background:#fffbf3;border:1px solid var(--b);border-radius:14px;padding:16px}figure svg{width:100%;margin:auto}figcaption{font-size:15px;color:#565c70;margin-top:10px}nav{background:#fffbf3;border:1px solid var(--b);border-radius:14px;padding:12px 20px}li{margin:5px 0}.box{background:#fffbf3;border:1px solid var(--b);border-left:5px solid #6a45e0;padding:12px 18px;margin:18px 0}.c{text-decoration:none;font-size:14px}table{display:block;overflow-x:auto}th{white-space:nowrap}.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}.key i{display:inline-block;width:20px;height:9px;border-radius:4px;margin-right:6px}</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="context-stroke"/></marker></defs></svg>
+<main><a href="index.html">All films and demos</a>
+<h1>Inside the muscle: the biology, from zero</h1>
+<p class="lead">When you are pushed, your calf muscle has a fraction of a second to press your toes into the floor. This page follows that push down to single molecules and back up again. It expands the “Force rise time, T” scene at 2:45 in <a href="index.html#the-physics-of-staying-upright">Film 2</a>. You need no biology: each term is explained before it is used.</p>
+<nav><ol><li><a href="#words">Seven words to start with</a></li><li><a href="#zoom">Where the picture sits in your leg</a></li><li><a href="#parts">The picture, part by part</a></li><li><a href="#signal">The signal: from nerve to calcium</a></li><li><a href="#lock">The lock: how calcium uncovers actin</a></li><li><a href="#pull">The pull: one myosin head at work</a></li><li><a href="#sum">From tiny pulls to a push on the floor</a></li><li><a href="#time">Why force takes time: the meaning of T</a></li><li><a href="#off">Switching off</a></li><li><a href="#age">What aging changes</a></li><li><a href="#simple">What the film leaves out</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+
+<h2 id="words">1. Seven words to start with</h2>
+<table>
+<tr><th>Cell</th><td>The basic living unit of the body: a tiny bag of watery fluid with machinery inside.</td></tr>
+<tr><th>Membrane</th><td>The thin, oily skin around a cell. Most charged particles cannot cross it unless a gate opens.</td></tr>
+<tr><th>Protein</th><td>A large molecule folded into a working shape. Proteins are the body’s gates, pumps, ropes and motors. When something sticks to a protein, its shape can change, and that is how it “does” things.</td></tr>
+<tr><th>Ion</th><td>An atom or small molecule with an electric charge. The calcium ion, Ca²⁺, is a calcium atom that has lost two electrons, so it carries two positive charges.</td></tr>
+<tr><th>Concentration</th><td>How crowded a substance is in a fluid. If a gate opens, particles spread from crowded to uncrowded, as a smell spreads through a room.</td></tr>
+<tr><th>Channel and pump</th><td>Both are proteins set in a membrane. A channel is a gate: open it and ions rush downhill, from crowded to uncrowded. A pump pushes ions uphill, which costs energy.</td></tr>
+<tr><th>ATP</th><td>Adenosine triphosphate, the cell’s rechargeable fuel molecule. Splitting off one of its three phosphate groups releases energy. That leaves ADP (two phosphates) and a loose phosphate, written Pi.</td></tr>
+</table>
+
+<h2 id="zoom">2. Where the picture sits in your leg</h2>
+<p>A muscle is built like a rope: strands inside strands. The box in the film is one link of the innermost strand.</p>
+<figure><svg viewBox="0 0 760 250" role="img"><title>Zooming in from calf muscle to sarcomere</title>
+<g fill="none" stroke="#8a8fa0" stroke-width="1.5" stroke-dasharray="4 4"><path d="M112 92L190 60M112 104L190 150M330 88L390 62M330 104L390 148M536 95L580 62M552 95L724 62"/></g>
+<path d="M60 30C110 50 118 120 84 160L78 200H62L56 160C30 120 34 60 60 30Z" fill="#d98a93" stroke="#8f3c48"/><rect x="64" y="198" width="12" height="22" fill="#d9d2c3" stroke="#77756e"/>
+<g fill="#e9b3b9" stroke="#8f3c48"><rect x="190" y="60" width="140" height="90" rx="16"/></g><g stroke="#8f3c48" stroke-width="5" opacity=".6"><path d="M198 78H322M198 92H322M198 106H322M198 120H322M198 134H322"/></g>
+<rect x="390" y="62" width="160" height="86" rx="8" fill="#fbeef0" stroke="#8f3c48"/><g stroke="#22283a" stroke-width="3"><path d="M406 64V146M438 64V146M470 64V146M502 64V146M534 64V146"/></g><g stroke="#cf2a55" stroke-width="5"><path d="M412 90H432M444 90H464M476 90H496M508 90H528M412 120H432M444 120H464M476 120H496M508 120H528"/></g>
+<rect x="580" y="62" width="144" height="86" rx="8" fill="#fffdf8" stroke="#22283a"/><g stroke="#22283a" stroke-width="4"><path d="M592 74V136M712 74V136"/></g><g stroke="#96690a" stroke-width="3"><path d="M592 88H640M592 122H640M664 88H712M664 122H712"/></g><path d="M618 105H686" stroke="#cf2a55" stroke-width="8" stroke-linecap="round"/>
+<text class="th" x="10" y="20">Calf muscle</text><text class="th" x="260" y="176" text-anchor="middle">Muscle fiber</text><text class="ts" x="260" y="194" text-anchor="middle">one long cell</text><text class="ts" x="260" y="210" text-anchor="middle">about 0.09 mm wide</text>
+<text class="th" x="470" y="176" text-anchor="middle">Myofibril</text><text class="ts" x="470" y="194" text-anchor="middle">a strand inside the cell</text><text class="ts" x="470" y="210" text-anchor="middle">about 0.001 mm wide</text>
+<text class="th" x="652" y="176" text-anchor="middle">Sarcomere</text><text class="ts" x="652" y="194" text-anchor="middle">one link, the film’s box</text><text class="ts" x="652" y="210" text-anchor="middle">about 0.0025 mm long</text></svg>
+<figcaption>Not to scale. The fiber width is worked out from the average area of fast thigh fibers in young adults <a class="c" href="#s6">[6]</a>; the other two sizes are from <a class="c" href="#s1">[1]</a>.</figcaption></figure>
+<ul><li><b>Muscle fiber:</b> a single muscle cell, roughly as wide as a hair but centimeters long.</li><li><b>Myofibril:</b> one of the many parallel strands that fill the fiber. <i>Myo</i> means muscle; <i>fibril</i> means small thread.</li><li><b>Sarcomere:</b> the repeating link of a myofibril, and the smallest unit that can contract. To contract means to pull inward.</li></ul>
+<p>One link is about 2.5 micrometers long. A micrometer (µm) is a thousandth of a millimeter, so 400 links in a row span one millimeter.</p>
+
+<h2 id="parts">3. The picture, part by part</h2>
+<figure><svg id="parts-svg" viewBox="0 0 720 330" role="img"><title>A resting sarcomere with numbered parts</title></svg>
+<figcaption>The film’s box at rest, with numbers added. Flattened and not to scale.</figcaption></figure>
+<table><tr><th>No.</th><th>In the film</th><th>Name</th><th>What it is</th></tr>
+<tr><td>1</td><td>Black bars</td><td>Z-discs</td><td>Protein walls at each end of the sarcomere. Neighboring sarcomeres share them, so a pull passes along the chain.</td></tr>
+<tr><td>2</td><td>Gold lines</td><td>Thin filaments</td><td>Ropes made mostly of the protein <b>actin</b>, tied to the Z-discs. A filament is a long, thin thread.</td></tr>
+<tr><td>3</td><td>Red rods</td><td>Thick filaments</td><td>Bundles of about 300 molecules of the protein <b>myosin</b>, 1.6 µm long <a class="c" href="#s2">[2]</a>.</td></tr>
+<tr><td>4</td><td>Red barbs</td><td>Myosin heads</td><td>The motors. Each is the working end of a myosin molecule. They point away from the center on both sides, so the two halves pull toward each other.</td></tr>
+<tr><td>5</td><td>Blue bars</td><td>Sarcoplasmic reticulum (SR)</td><td>A membrane store that wraps around each myofibril and holds calcium. <i>Sarco</i> means flesh; <i>reticulum</i> means little net.</td></tr>
+<tr><td>6</td><td>Blue dots</td><td>Calcium ions, Ca²⁺</td><td>The “go” message. At rest, almost all of it is locked in the store.</td></tr></table>
+<div class="box"><b>The key idea: sliding.</b> Neither kind of filament shrinks. The red rods pull the gold ropes inward, the overlap grows, and the black walls move closer. It works like sliding the two halves of an extension ladder together.</div>
+
+<h2 id="signal">4. The signal: from nerve to calcium</h2>
+<p>At rest, the inside of a muscle fiber is about 85 thousandths of a volt negative compared with the outside <a class="c" href="#s3">[3]</a>. That stored voltage is what makes a fast signal possible.</p>
+<figure><svg viewBox="0 0 760 330" role="img"><title>Five steps from nerve signal to calcium release</title>
+<rect x="20" y="92" width="720" height="226" rx="10" fill="#fdf3ee"/><path d="M20 92H330V250H370V92H740" fill="none" stroke="#8f3c48" stroke-width="6"/><path d="M337 96H363V243H337Z" fill="#f7f2e8"/>
+<path d="M60 14H150L178 56Q182 72 164 74H78Q60 72 66 56Z" fill="#dcefe8" stroke="#0f6e56"/><text class="th" x="84" y="46">Nerve end</text>
+<g fill="#0f6e56"><circle cx="92" cy="82" r="3.5"/><circle cx="110" cy="84" r="3.5"/><circle cx="128" cy="82" r="3.5"/><circle cx="146" cy="84" r="3.5"/></g>
+<path d="M190 78H314" stroke="#d2491b" stroke-width="3" marker-end="url(#arrow)"/><path d="M350 112V222" stroke="#d2491b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="372" y="150" width="20" height="44" rx="5" fill="#6a45e0"/><rect x="396" y="146" width="24" height="52" rx="5" fill="#d98500"/><path d="M420 130H700Q716 130 716 146V198Q716 214 700 214H420Z" fill="#cfe3f5" stroke="#5b8fc0"/>
+<g fill="#1976d2"><circle cx="448" cy="152" r="5"/><circle cx="470" cy="176" r="5"/><circle cx="492" cy="150" r="5"/><circle cx="520" cy="190" r="5"/><circle cx="546" cy="156" r="5"/><circle cx="578" cy="192" r="5"/><circle cx="606" cy="154" r="5"/><circle cx="640" cy="190" r="5"/><circle cx="676" cy="160" r="5"/><circle cx="440" cy="196" r="5"/><circle cx="404" cy="220" r="5"/><circle cx="418" cy="240" r="5"/><circle cx="440" cy="256" r="5"/><circle cx="470" cy="248" r="5"/><circle cx="498" cy="266" r="5"/></g>
+<path d="M408 202V232" stroke="#1976d2" stroke-width="2"/><path d="M420 292H700M420 300H700" stroke="#96690a" stroke-width="4"/>
+<g fill="#22283a"><circle cx="40" cy="46" r="12"/><circle cx="252" cy="58" r="12"/><circle cx="318" cy="190" r="12"/><circle cx="398" cy="120" r="12"/><circle cx="530" cy="256" r="12"/></g><g style="fill:#fff;font-size:13px;font-weight:700" text-anchor="middle"><text x="40" y="51">1</text><text x="252" y="63">2</text><text x="318" y="195">3</text><text x="398" y="125">4</text><text x="530" y="261">5</text></g>
+<text class="ts" x="196" y="38">electrical pulse along the membrane</text><text class="ts" x="306" y="166" text-anchor="end">pulse dives into the fiber</text><text class="th" x="570" y="180" text-anchor="middle" style="fill:#0c447c">calcium store (SR)</text><text class="ts" x="416" y="124">sensor (purple) opens channel (orange)</text><text class="ts" x="548" y="261">calcium floods the filaments</text><text class="ts" x="410" y="300" text-anchor="end">thin filaments</text></svg>
+<figcaption>A slice through the edge of a muscle fiber. Schematic, not to scale.</figcaption></figure>
+<ol><li><b>Nerve to muscle.</b> The nerve ending releases a messenger chemical, <i>acetylcholine</i>. It opens channels in the fiber’s membrane.</li>
+<li><b>The pulse.</b> Charged particles rush in and the voltage flips briefly, a change of up to 100 thousandths of a volt <a class="c" href="#s3">[3]</a>. This traveling flip is an <i>action potential</i>.</li>
+<li><b>Into the depths.</b> The membrane has narrow tunnels, called <i>T-tubules</i>, that carry the pulse deep inside. Without them, the core of the fiber would switch on late.</li>
+<li><b>The mechanical link.</b> A voltage sensor in the tunnel wall, the <i>dihydropyridine receptor</i>, changes shape. It is coupled to a calcium channel in the store, the <i>ryanodine receptor</i> or <b>RyR1</b>, and makes it open <a class="c" href="#s4">[4]</a>.</li>
+<li><b>The flood.</b> Calcium pours out of the store and spreads among the filaments.</li></ol>
+<p>The flood is fast because the slope is steep. Free calcium around the filaments is about 0.1 micromolar at rest. In the store it is 500 to 1,000 micromolar, so 5,000 to 10,000 times more crowded. (Micromolar, µM, is a unit of concentration.) In fast fibers the level around the filaments can climb to about 20 µM, some 200 times its resting value <a class="c" href="#s3">[3]</a>.</p>
+
+<h2 id="lock">5. The lock: how calcium uncovers actin</h2>
+<p>Myosin heads are always ready to grab actin. At rest they can’t, because the gripping spots are covered. Two more proteins on the thin filament form the lock:</p>
+<ul><li><b>Tropomyosin:</b> a long cable lying along the actin and covering the gripping spots. Each one spans seven actin units.</li><li><b>Troponin:</b> a calcium-sensing latch, one per tropomyosin <a class="c" href="#s5">[5]</a>.</li></ul>
+<figure><div class="bt"><button id="lk0" aria-pressed="true">Rest: little calcium</button><button id="lk1" aria-pressed="false">Active: calcium arrives</button></div><svg id="lock-svg" viewBox="0 0 720 230" role="img"><title>Tropomyosin covering and uncovering the gripping spots on actin</title></svg><p class="say" id="lk-say" aria-live="polite"></p>
+<div class="key"><span><i style="background:#e3b341"></i>actin units</span><span><i style="background:#22283a"></i>gripping spots</span><span><i style="background:#0b8a78"></i>tropomyosin cable</span><span><i style="background:#6a45e0"></i>troponin latch</span><span><i style="background:#1976d2"></i>calcium</span><span><i style="background:#cf2a55"></i>myosin head</span></div></figure>
+<p>Calcium binds to troponin, troponin changes shape, and the cable shifts sideways. So calcium doesn’t push or power anything. <b>It unlocks.</b></p>
+<p>There is a twist: calcium alone uncovers the spots only partly. The first heads to grip push the cable further aside, which helps their neighbors grip too <a class="c" href="#s5">[5]</a>. Engineers would call this positive feedback, and it makes the switch sharper.</p>
+
+<h2 id="pull">6. The pull: one myosin head at work</h2>
+<p>Each head repeats a four-step cycle, like a hand hauling in a rope: reach, grip, pull, let go. Step through it.</p>
+<figure><svg id="xb-svg" viewBox="0 0 720 250" role="img"><title>The four steps of the myosin cycle</title></svg><div class="bt" style="margin-top:12px"><button id="xb-b">Back</button><button id="xb-n">Next step</button></div><p class="say" id="xb-say" aria-live="polite"></p><p class="sub" id="xb-sub"></p></figure>
+<ul><li><b>Fuel resets the motor.</b> ATP is spent cocking the head, like stretching a spring. The pull comes later, as the leftover phosphate leaves <a class="c" href="#s7">[7]</a>.</li>
+<li><b>Fuel is also needed to let go.</b> With no ATP, heads stay locked to actin. That is why muscles stiffen after death, a state called <i>rigor mortis</i> <a class="c" href="#s8">[8]</a>.</li>
+<li><b>Heads work out of step.</b> While some let go, others hold. So the force stays smooth and the rope doesn’t slip back.</li></ul>
+<p>One pull is tiny. In experiments on muscle fibers, a working head moved actin about 6 nanometers with a force of about 6 piconewtons <a class="c" href="#s9">[9]</a>. A nanometer (nm) is a millionth of a millimeter. A piconewton (pN) is a trillionth of a newton, and a newton is roughly the weight of a small apple.</p>
+
+<h2 id="sum">7. From tiny pulls to a push on the floor</h2>
+<p>Sarcomeres are arranged in two ways, and each adds up something different.</p>
+<figure><svg viewBox="0 0 720 230" role="img"><title>Links in a row add distance; strands side by side add force</title>
+<text class="th" x="20" y="24">In a row: distances add</text><text class="th" x="400" y="24">Side by side: forces add</text>
+<g fill="#fffdf8" stroke="#22283a" stroke-width="2"><rect x="20" y="60" width="62" height="34"/><rect x="82" y="60" width="62" height="34"/><rect x="144" y="60" width="62" height="34"/><rect x="206" y="60" width="62" height="34"/><rect x="20" y="130" width="48" height="34" fill="#fbe6ec"/><rect x="68" y="130" width="48" height="34" fill="#fbe6ec"/><rect x="116" y="130" width="48" height="34" fill="#fbe6ec"/><rect x="164" y="130" width="48" height="34" fill="#fbe6ec"/></g>
+<path d="M268 147H218" stroke="#d2491b" stroke-width="3" marker-end="url(#arrow)"/><path d="M268 98V158" stroke="#8a8fa0" stroke-dasharray="4 4"/><text class="ts" x="20" y="52">relaxed</text><text class="ts" x="20" y="122">each link shortens a little</text><text class="ts" x="20" y="192">the whole chain shortens a lot</text>
+<g fill="#fbe6ec" stroke="#22283a" stroke-width="2"><rect x="400" y="50" width="120" height="24"/><rect x="400" y="80" width="120" height="24"/><rect x="400" y="110" width="120" height="24"/><rect x="400" y="140" width="120" height="24"/></g><g stroke="#d2491b" stroke-width="3"><path d="M526 62H566" marker-end="url(#arrow)"/><path d="M526 92H566" marker-end="url(#arrow)"/><path d="M526 122H566" marker-end="url(#arrow)"/><path d="M526 152H566" marker-end="url(#arrow)"/></g><path d="M592 107H680" stroke="#d2491b" stroke-width="9" marker-end="url(#arrow)"/><text class="ts" x="400" y="192">more strands, more total pull</text></svg></figure>
+<h3>Check it with numbers</h3>
+<p><b>Distance.</b> Take a calf fiber 4 cm long. At 2.5 µm per link, that is 16,000 links in a row. If both halves of each link slide by one 6 nm pull, each link shortens by 12 nm. The fiber then shortens by 16,000 × 12 nm, or about 0.2 mm. Many quick cycles turn that into centimeters per second.</p>
+<p><b>Force.</b> Suppose a 70 kg person leans until the foot pressure <i>p</i> sits 10 cm ahead of the ankles, near the toes.</p>
+<ol><li>Body weight is 70 × 9.81 ≈ 690 newtons. Acting 10 cm in front of the ankles, it has a turning effect (<i>torque</i>) of 690 × 0.10 ≈ 69 newton-meters.</li><li>The calf muscles pull on the Achilles tendon, which joins the heel about 5 cm behind the ankle joint. To balance, they need 69 ÷ 0.05 ≈ 1,400 newtons, shared by both legs. That is twice body weight.</li><li>At 6 piconewtons per head, 1,400 newtons takes about 2 × 10¹⁴ heads pulling side by side: some 200 trillion.</li></ol>
+<p class="sub">The fiber length, body weight and 5 cm heel lever are round example values. The result shows the scale, not a measurement.</p>
+
+<h2 id="time">8. Why force takes time: the meaning of T</h2>
+<p>This is the bridge to the physics. In the film, <b>τ</b> (tau) is the delay before any correction begins, and <b>T</b> is the time the muscle then needs to build full force. Drag the time slider to see both inside the sarcomere.</p>
+<figure><div class="r"><label for="tm">Time since the push</label><input type="range" id="tm" min="0" max="450" value="0" step="5"><span id="tm-o">0 ms</span></div><div class="bt"><button id="tm-p">Play</button></div><svg id="t-svg" viewBox="0 0 720 300" role="img"><title>Sarcomere during a push</title></svg><svg id="g-svg" viewBox="0 0 720 220" role="img"><title>Foot pressure against time</title></svg><p class="say" id="t-say"></p><p class="sub" id="t-sub"></p>
+<figcaption>Uses the film’s example, τ = 150 ms and T = 200 ms (ms = thousandths of a second). The share of gripping heads and the sliding distance are illustrative.</figcaption></figure>
+<div class="box"><b>Calcium is not the slow part.</b> In mouse muscle, the calcium level shoots up in only 1 to 2 ms <a class="c" href="#s3">[3]</a>. Our model’s <i>T</i> is 200 ms. So nearly all of <i>T</i> must come from somewhere else.</div>
+<p>Three things take up that time:</p>
+<ol><li><b>Calling up the workforce.</b> One nerve cell and all the fibers it controls form a <b>motor unit</b>. The nervous system must switch on many units and fire each one repeatedly, because a single pulse gives only a brief twitch. In people, how fast units are called up and how rapidly they fire largely explain who can build force quickly <a class="c" href="#s10">[10]</a>.</li><li><b>Gripping and cycling.</b> Heads have to find uncovered spots, grip and pull. Attachment is probably the slow step <a class="c" href="#s11">[11]</a>.</li><li><b>Taking up the slack.</b> Tendon is springy. The muscle must stretch it before the full pull reaches the heel, like tightening a loose tow rope.</li></ol>
+<p>Fibers also differ. <b>Fast fibers</b> shorten quickly and deliver much more power, but tire sooner. <b>Slow fibers</b> can work for hours, which suits quiet standing. Catching a fall depends heavily on the fast ones.</p>
+<h3>Back to the physics</h3>
+<p>While force is building, the fall keeps accelerating. So a longer <i>T</i> lowers the largest push that your ankle can absorb. The exact formula and its proof are in <a href="science.html#m6">the ankle limit</a>.</p>
+
+<h2 id="off">9. Switching off</h2>
+<p>When the nerve stops firing, the RyR1 channels close. A pump called <b>SERCA</b>, set in the wall of the store, drives calcium back in, and this costs ATP. Calcium leaves troponin, the cable slides back over the gripping spots, and the heads can no longer hold. The muscle does not push itself long again: gravity, the tendon or an opposing muscle stretches it.</p>
+<p>Switching off matters for balance as well. A correction that lasts too long tips you the other way.</p>
+
+<h2 id="age">10. What aging changes</h2>
+<table><tr><th>Part</th><th>What is seen</th><th>Evidence</th></tr>
+<tr><td>Fast fibers</td><td>They shrink. In one study, older adults’ fast fibers had about 30% less cross-section than young adults’, and made about 30% less force.</td><td>Human <a class="c" href="#s6">[6]</a></td></tr>
+<tr><td>The motors</td><td>In that same study, fast fibers under full calcium built force and shortened as quickly as young ones. A review agrees that lost size explains most of the decline.</td><td>Human <a class="c" href="#s6">[6]</a> <a class="c" href="#s12">[12]</a></td></tr>
+<tr><td>Calcium sensitivity</td><td>Unsettled. Some human studies find older fibers respond less to the low calcium levels of everyday use. Others find no difference.</td><td>Human, mixed <a class="c" href="#s6">[6]</a> <a class="c" href="#s13">[13]</a></td></tr>
+<tr><td>RyR1 channel</td><td>It becomes chemically damaged and leaks calcium from the store, which weakens the muscle.</td><td>Mouse <a class="c" href="#s14">[14]</a></td></tr>
+<tr><td>Whole calf</td><td>Older men build ankle force more slowly and reach a lower peak.</td><td>Human <a class="c" href="#s15">[15]</a></td></tr></table>
+<div class="box"><b>What this suggests.</b> Aging seems to leave each surviving motor in fair shape. There are fewer of them, in smaller fast fibers, called up by a nervous system that has lost some motor units. So the slower push is more a problem of <i>how many, how soon</i> than of worn-out motors.</div>
+
+<h2 id="simple">11. What the film leaves out</h2>
+<ul><li><b>The lock.</b> The film says “calcium lets myosin grip actin” and skips troponin and tropomyosin.</li><li><b>The fuel.</b> ATP is never shown.</li><li><b>The timing.</b> The film spreads the calcium release over seconds so you can see it. In life, it is nearly instant compared with <i>T</i>.</li><li><b>The sliding.</b> The film’s sarcomere shortens by about 20%. In a real balance correction it would usually be much less.</li><li><b>The third dimension.</b> In a real muscle, six thin filaments surround each thick one <a class="c" href="#s11">[11]</a>. The film shows a flat slice with only a few of the heads.</li><li><b>Titin.</b> A giant spring-like protein ties the thick filaments to the Z-discs and keeps them centered. It isn’t drawn.</li></ul>
+<p>Next level down: why calcium fits troponin, where the energy in ATP comes from, and how oxygen damages RyR1. That is the chemistry.</p>
+
+<h2 id="sources">12. Sources</h2>
+<p>Textbook facts, such as the names of the parts, are not individually cited.</p>
+<ol><li id="s1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4415482">Månsson, Rassier and Tsiavaliaris 2015</a>: review of actin and myosin in striated muscle</li>
+<li id="s2"><a href="https://taylorandfrancis.com/knowledge/Engineering_and_technology/Biomedical_engineering/Myosin">Sabah 2020, Neuromuscular Fundamentals</a> (excerpt)</li>
+<li id="s3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5425715">The excitation–contraction coupling mechanism in skeletal muscle</a> (2014 review; calcium timing is from mouse fibers)</li>
+<li id="s4"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7040155">Shishmarev 2020, Excitation-contraction coupling in skeletal muscle</a> (review)</li>
+<li id="s5"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3944806">Regulation of the thin filament by troponin and tropomyosin</a></li>
+<li id="s6"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7311743">Teigen et al. 2020, Ca²⁺ dependency of limb muscle fiber contractile mechanics in young and older adults</a></li>
+<li id="s7"><a href="https://pdb101.rcsb.org/motm/18">Protein Data Bank, Molecule of the Month: Myosin</a></li>
+<li id="s8"><a href="https://muscle.ucsd.edu/refs/musintro/bridge.shtml">UC San Diego, The cross-bridge cycle</a></li>
+<li id="s9"><a href="https://pubmed.ncbi.nlm.nih.gov/18022371/">Skeletal muscle performance determined by modulation of number of myosin motors</a> (Cell, 2007)</li>
+<li id="s10"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6487919">Motor neuron recruitment speed, discharge rate and rapid force in humans</a></li>
+<li id="s11"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6073448">Review comparing single-molecule and whole-muscle data on myosin</a></li>
+<li id="s12"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9722590">Review of single muscle fiber size and contractile function with ageing</a></li>
+<li id="s13"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6411279">Straight et al., Age-related reduction in single muscle fiber calcium sensitivity</a></li>
+<li id="s14"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3690519">Andersson et al. 2011, Ryanodine receptor oxidation causes intracellular calcium leak and muscle weakness in aging</a> (mouse)</li>
+<li id="s15"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4039274">Effects of aging on rapid force in the plantar flexors</a> (the muscles that press the toes down)</li></ol>
+<p style="color:var(--s)">For learning, not medical advice. Had a fall, or newly unsteady? See a clinician.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),INK='#22283a',RED='#cf2a55',GOLD='#96690a',BLU='#1976d2',TEAL='#0b8a78',PUR='#6a45e0',ORG='#d2491b';
+const ln=(a,b,c,d,s,w,x='')=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const ci=(x,y,r,f,e='')=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${f}" ${e}/>`;
+const tx=(x,y,s,c='ts',a='start',f='')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}"${f?` style="fill:${f}"`:''}>${s}</text>`;
+const H=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
+const title=s=>s.querySelector('title').outerHTML;
+function sarc(ca,att,slide,oy,ph){const m=360,z=270-slide;let o=`<rect x="40" y="${oy}" width="640" height="270" rx="16" fill="#fffdf8" stroke="#cdbf9f" stroke-width="2"/><rect x="62" y="${oy+12}" width="596" height="26" rx="13" fill="#cfe3f5"/><rect x="62" y="${oy+232}" width="596" height="26" rx="13" fill="#cfe3f5"/>`;
+ for(const s of[-1,1])o+=ln(m+s*z,oy+56,m+s*z,oy+214,INK,6);
+ for(let r=0;r<3;r++){const y=oy+80+r*55;
+  for(const s of[-1,1])for(const d of[-19,19])o+=ln(m+s*z,y+d,m+s*(z-196),y+d,GOLD,4);
+  for(const s of[-1,1])for(let j=0;j<7;j++)for(const d of[-1,1]){const x=m+s*(32+j*21),inR=x*s>(m+s*(z-196))*s,on=inR&&H(r*20+j+(s+1)*3,d+2)<att,a=on?-3+9*(.5+.5*Math.sin(ph+j*2.1+r+d)):9;o+=ln(x,y+d*5,x+s*a,y+d*(on?17:11),RED,3.5)}
+  o+=ln(m-168,y,m+168,y,RED,11)}
+ for(let i=0;i<32;i++){const top=i%2,sx=80+H(i,1)*560,sy=top?oy+25:oy+245,ty=oy+62+H(i,5)*146;o+=ci(sx,sy+(ty-sy)*ca,4.5,BLU,'stroke="#fff" stroke-width=".8"')}
+ return o}
+{const s=$('parts-svg'),n=(x,y,t,a,b)=>ln(x,y,a,b,INK,1.2)+ci(x,y,12,INK)+`<text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">${t}</text>`;
+s.innerHTML=title(s)+sarc(0,0,0,30,0)+n(66,126,1,87,126)+n(144,14,2,144,90)+n(360,14,3,360,104)+n(470,14,4,463,98)+n(600,14,5,600,46)+n(216,316,6,228,278);}
+function lock(on){const s=$('lock-svg');let o='';for(let i=0;i<14;i++)o+=ci(62+i*46,70,25,'#e3b341','stroke="#96690a"')+ci(62+i*46,80,6,INK);
+ const y=on?50:80;o+=`<path d="M30 ${y}${Array.from({length:13},(_,i)=>`Q${53+i*50} ${y+(i%2?3:-3)} ${80+i*49} ${y}`).join('')}" fill="none" stroke="${TEAL}" stroke-width="20" stroke-linecap="round"/>`;
+ for(const x of[177,499]){o+=`<rect x="${x-22}" y="${on?16:28}" width="44" height="30" rx="13" fill="${PUR}"/>`;if(on)o+=ci(x-9,31,6,BLU,'stroke="#fff" stroke-width="1.5"')+ci(x+9,31,6,BLU,'stroke="#fff" stroke-width="1.5"')}
+ o+=ln(40,205,680,205,RED,14);for(const x of[108,246,384,522,614]){const top=on?100:146;o+=ln(x+26,200,x+10,top+22,RED,8)+`<ellipse cx="${x}" cy="${top+8}" rx="13" ry="18" fill="${RED}"/>`}
+ s.innerHTML=title(s)+o;$('lk0').setAttribute('aria-pressed',!on);$('lk1').setAttribute('aria-pressed',on);$('lk-say').textContent=on?'Unlocked: the cable has shifted, and the heads can grip.':'Locked: the cable covers the spots, and the heads cannot grip.'}
+$('lk0').onclick=()=>lock(false);$('lk1').onclick=()=>lock(true);lock(false);
+const XB=[['1. Reach','The head has split ATP into ADP and phosphate (Pi) and holds both. It is cocked like a set mousetrap, but not touching actin.'],['2. Grip','Calcium has uncovered a gripping spot, and the head attaches.'],['3. Pull','The phosphate leaves. The head swings and drags the actin toward the middle of the sarcomere.'],['4. Let go','ADP leaves and a fresh ATP binds, so the head releases. Splitting that ATP cocks it again, back to step 1.']];let xi=0;
+function xb(){const s=$('xb-svg'),sh=xi>=2?-46:0;let o='';for(let i=-1;i<17;i++){const x=40+i*46+sh;if(x<20||x>700)continue;const mk=i==9;o+=ci(x,62,24,mk?'#f0913a':'#e3b341','stroke="#96690a"')+ci(x,76,6,INK)}
+ const tx0=xi<2?454:408,ty=xi==0||xi==3?126:104,bx=431;o+=ln(40,222,680,222,RED,18)+ln(bx,216,tx0+(xi<2?-4:4),ty+20,RED,12)+`<ellipse cx="${tx0}" cy="${ty}" rx="24" ry="21" fill="${RED}"/>`;
+ const tag=(x,y,t,c)=>`<rect x="${x}" y="${y}" width="${t.length*10+18}" height="26" rx="13" fill="${c}"/><text x="${x+t.length*5+9}" y="${y+18}" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">${t}</text>`;
+ if(xi<2)o+=tag(490,118,'ADP',PUR)+tag(546,118,'Pi',ORG);if(xi==2)o+=tag(444,118,'ADP',PUR)+ln(506,131,560,131,ORG,2.5,'marker-end="url(#arrow)"')+tag(572,118,'Pi',ORG);if(xi==3)o+=tag(444,118,'ATP',TEAL);
+ if(xi==2)o+=ln(330,20,250,20,INK,3,'marker-end="url(#arrow)"')+tx(342,25,'actin moves one step (marked orange)','th');
+ o+=tx(40,118,'actin','th','start',GOLD)+tx(40,200,'myosin thick filament','th','start',RED)+tx(40,166,'← middle of the sarcomere');s.innerHTML=title(s)+o;$('xb-say').textContent=XB[xi][0];$('xb-sub').textContent=XB[xi][1]}
+$('xb-n').onclick=()=>{xi=(xi+1)%4;xb()};$('xb-b').onclick=()=>{xi=(xi+3)%4;xb()};xb();
+const tau=150,T=200,cl=x=>Math.max(0,Math.min(1,x));let ph=0;
+function tm(){const t=+$('tm').value,u=cl((t-tau)/T),ca=cl((t-tau+2)/5),s=$('t-svg'),g=$('g-svg');s.innerHTML=title(s)+sarc(ca,.55*u,14*u,14,ph);
+ const X=q=>70+q/450*590,Y=p=>170-p*130;let o=`<rect x="${X(0)}" y="40" width="${X(150)-X(0)}" height="130" fill="#0b8a78" opacity=".12"/><rect x="${X(150)}" y="40" width="${X(350)-X(150)}" height="130" fill="#cf2a55" opacity=".1"/>`+ln(70,170,664,170,INK,1.5)+ln(70,170,70,26,INK,1.5)+ln(70,40,660,40,GOLD,2,'stroke-dasharray="8 6"')+tx(668,45,'b','th','start',GOLD)+tx(70,16,'foot pressure p, in front of the ankle')+tx(660,206,'time (ms)','ts','end')+tx(X(75),62,'τ: waiting','th','middle',TEAL)+tx(X(250),62,'T: force building','th','middle','#a81d42');
+ for(const q of[0,150,350])o+=tx(X(q),188,q,'ts','middle');const pts=[[0,0]];if(t>tau)pts.push([tau,0]);if(t>350)pts.push([350,1]);pts.push([t,u]);o+=`<polyline points="${pts.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="${ORG}" stroke-width="4"/>`+ci(X(t),Y(u),7,ORG);g.innerHTML=title(g)+o;$('tm-o').textContent=t+' ms';
+ const k=t<tau?['The signal is on its way','Sensors, nerves and brain are at work. The calf muscle has not received its new order.']:u<.06?['Calcium floods in, almost at once','The gripping spots are uncovered, but there is hardly any extra force yet.']:u<1?['Pull by pull, force builds','More heads grip, more fibers join in, and the tendon tightens. The foot pressure moves toward the toes.']:['Full force','The foot pressure has reached the toe edge, b. Repeated nerve pulses keep the calcium high and the heads cycling.'];$('t-say').textContent=k[0];$('t-sub').textContent=k[1]}
+$('tm').oninput=tm;tm();let run=0;$('tm-p').onclick=()=>{if(run){run=0;$('tm-p').textContent='Play';return}if(+$('tm').value>=450)$('tm').value=0;run=1;$('tm-p').textContent='Pause';let v=+$('tm').value,l=performance.now();const f=n=>{if(!run)return;const d=n-l;l=n;v+=d*.06;ph+=d*.006;$('tm').value=v;tm();if(v>=450){run=0;$('tm-p').textContent='Play'}else requestAnimationFrame(f)};requestAnimationFrame(f)};$('tm').addEventListener('pointerdown',()=>{run=0;$('tm-p').textContent='Play'});
+</script></body></html>
