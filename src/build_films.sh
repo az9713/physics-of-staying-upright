@@ -12,6 +12,6 @@ join() { # folder, output name, crf, scenes...
     -c:v libx264 -preset slow -crf "$crf" -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart -shortest "$OUT/$name.mp4"
 }
 G=(title cg cap cop chase delay step split age help end)
-S=(title pend ruler force grow xi deriv ankle tau muscle step split map risk help end)
+S=(title pend ruler force grow xi deriv ankle tau zoom parts lock pull muscle why step split map risk help end)
 python3 film_general.py "${G[@]}"; python3 soundtrack_general.py; join out the-race-to-stay-upright 20 "${G[@]}"
 python3 film_science.py "${S[@]}"; python3 soundtrack_science.py; join sci/out the-physics-of-staying-upright 23 "${S[@]}"

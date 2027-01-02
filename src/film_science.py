@@ -232,35 +232,121 @@ def s_tau(c,t):
     a=ramp(t,14,14.6); eq(c,r'ξ(τ) = ξ_{0} e^{ωτ}',900,782,66,a,True); note(c,'τ = 0.15 s: ξ grows 1.6×',1345,776,a,35,INK)
     card(c,'Reaction delay, τ (“tau”)','Time before any correction begins',TEAL,ramp(t,.4,.9))
     caps(c,t,[(1,5.4,'ξ₀ is the capture point right after the push. Now the clock runs.'),(5.7,10.4,'For this whole trip, the foot pressure has not moved.'),(10.7,13.8,'And ξ has been running the entire time.'),(14,20,'Delay turns straight into distance, exponentially.')])
-def micro(c,r,f,ca,t):
-    rr=skia.RRect.MakeRectXY(r,30,30); c.save(); c.clipRRect(rr,True); c.drawRRect(rr,P(PANEL)); x0,x1,y0=r.left(),r.right(),r.top(); mx=(x0+x1)/2
-    for yy in(y0+30,r.bottom()-30): c.drawRoundRect(skia.Rect.MakeLTRB(x0+40,yy-17,x1-40,yy+17),17,17,P(0xFFCFE3F5)); 
-    rng=np.random.default_rng(4)
-    for i in range(34):
-        sx=x0+60+rng.random()*(x1-x0-120); top=i%2; s=y0+30 if top else r.bottom()-30; tgt=y0+95+rng.random()*(r.height()-190); yy=lerp(s,tgt,ease(ca*1.25-.25*rng.random())); c.drawCircle(sx,yy,7,P(0xFF1976D2))
-    sl=46*f
-    for row in range(3):
-        yy=y0+r.height()/2+(row-1)*74
-        for sd in(-1,1):
-            zx=mx+sd*(235-sl); line(c,[(zx,yy-34),(zx,yy+34)],INK,8)
-            for o in(-26,26): line(c,[(zx,yy+o),(zx-sd*150,yy+o)],GOLD,7)
-        line(c,[(mx-125,yy),(mx+125,yy)],CRIM,17)
-        for j in range(8):
-            hx=mx-112+j*32
-            if abs(hx-mx)<14: continue
-            sd=1 if hx>mx else -1; an=(.5*math.sin(t*9+j)*(1 if 0<f<.98 else .2)) if ca>.5 else 0
-            for o in(-1,1): line(c,[(hx,yy+o*6),(hx+sd*9+an*9*sd,yy+o*(22 if ca>.5 else 13))],CRIM,6)
-    c.restore(); c.drawRRect(rr,P(LINE,5))
+CA=0xFF1976D2; STORE=0xFFCFE3F5; CABLE=0xFF4A5A78; LATCH=0xFF8B4A2B; BEAD=0xFFE3B341
+def hs(i,j): v=math.sin(i*127.1+j*311.7)*43758.5453; return v-math.floor(v)
+def sarco(c,x0,y0,u,ca=0,att=0,slide=0,t=0,frame_=True):
+    """one sarcomere in a 640 x 270 box scaled by u. ca: calcium released 0..1, att: share of heads gripping, slide: px per side"""
+    X=lambda x:x0+x*u; Y=lambda y:y0+y*u; L_=lambda a,b,d,e,col,wd:line(c,[(X(a),Y(b)),(X(d),Y(e))],col,wd*u); z=270-slide
+    if frame_: c.drawRoundRect(skia.Rect.MakeLTRB(X(0),Y(0),X(640),Y(270)),16*u,16*u,P(PANEL)); c.drawRoundRect(skia.Rect.MakeLTRB(X(0),Y(0),X(640),Y(270)),16*u,16*u,P(LINE,5))
+    for y in(12,232): c.drawRoundRect(skia.Rect.MakeLTRB(X(22),Y(y),X(618),Y(y+26)),13*u,13*u,P(STORE))
+    for s in(-1,1): L_(320+s*z,56,320+s*z,214,INK,6)
+    for r in range(3):
+        y=80+r*55
+        for s in(-1,1):
+            for d in(-19,19): L_(320+s*z,y+d,320+s*(z-196),y+d,GOLD,4)
+            for j in range(7):
+                for d in(-1,1):
+                    x=32+j*21; on=x>z-196 and hs(r*20+j+(s+1)*3,d+2)<att; a=-3+9*(.5+.5*math.sin(t*6+j*2.1+r+d)) if on else 9
+                    L_(320+s*x,y+d*5,320+s*(x+a),y+d*(17 if on else 11),CRIM,3.5)
+        L_(152,y,488,y,CRIM,11)
+    for i in range(32):
+        top=i%2; sx=40+hs(i,1)*560; sy=25 if top else 245; ty=62+hs(i,5)*146; yy=lerp(sy,ty,ease(ca)); c.drawCircle(X(sx),Y(yy),5.4*u,P(0xFFFFFFFF)); c.drawCircle(X(sx),Y(yy),4.5*u,P(CA))
+def s_zoom(c,t):
+    bg(c); X=300; stand(c,X,18,t=t); a=ramp(t,1,1.5); c.drawCircle(X+6,752,58+3*math.sin(t*4),P(CRIM,8,a))
+    R=[(600,1),(1030,4),(1460,6.6)]; yt,yb,wd=300,600,350
+    for i,(x,t0) in enumerate(R):
+        a=ramp(t,t0+.4,t0+.9); px=(X+64,752-10,752+10) if i==0 else (R[i-1][0]+wd,410,490)
+        for q,e in((px[1],yt+14),(px[2],yb-14)): line(c,[(px[0],q),(x,e)],MUTE,3,a*.7,(8,10))
+        if a<=0: continue
+        c.saveLayerAlpha(None,int(255*a)); rr=skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x,yt,x+wd,yb),26,26)
+        if i==0:
+            c.drawRRect(rr,P(0xFFF0C4CB)); [line(c,[(x+24,yt+38+k*45),(x+wd-24,yt+38+k*45)],0xFFC77884 if k!=3 else CRIM,18) for k in range(6)]
+        elif i==1:
+            c.drawRRect(rr,P(0xFFFBEEF0))
+            for k in range(6):
+                zx=x+25+k*60; line(c,[(zx,yt+30),(zx,yb-30)],INK,6)
+                if k<5: [line(c,[(zx+15,yt+75+m*75),(zx+45,yt+75+m*75)],CRIM,9) for m in range(3)]
+            if t>6.6: c.drawRoundRect(skia.Rect.MakeLTRB(x+136,yt+18,x+214,yb-18),10,10,P(CRIM,5,ramp(t,6.6,7)))
+        else: c.drawRRect(rr,P(PANEL)); sarco(c,x+10,yt+80,.515,frame_=False)
+        c.drawRRect(rr,P(LINE,5)); c.restore()
+        h,s1=(('Muscle fiber','one long cell, hair-thin'),('Myofibril','a strand inside the fiber'),('Sarcomere','one link: 0.0025 mm'))[i]
+        text(c,h,x+wd/2,yb+62,46,INK,'b','c',a); text(c,s1,x+wd/2,yb+108,34,MUTE,'m','c',a)
+    card(c,'Inside the calf','The order has arrived. What happens now?',CRIM,ramp(t,.3,.8))
+    caps(c,t,[(1.2,3.9,'A muscle is a bundle of long cells, called fibers.'),(4.1,6.5,'Each fiber is packed with strands.'),(6.8,11.5,'Each strand is a chain of links: sarcomeres. They do the pulling.')])
+def s_parts(c,t):
+    bg(c); x0,y0,u=420,232,1.69; k=ramp(t,13.6,16.6); sarco(c,x0,y0,u,ramp(t,12.9,13.3),.6*ramp(t,13.3,14),40*k,t)
+    X=lambda x:x0+x*u; Y=lambda y:y0+y*u
+    for t0,t1,side,ly,h,s1,pt,col in((1.3,13,0,330,'Z-disc','end wall',(50,76),INK),(3.7,13,0,470,'Actin','rope',(90,118),GOLD),(6.1,13,1,470,'Myosin','motor bundle',(488,135),CRIM),(8.5,13,1,610,'Heads','the motors',(456,201),CRIM),(10.7,13,1,290,'Calcium','in its store',(600,25),CA)):
+        a=ramp(t,t0,t0+.4)*(1-ramp(t,t1,t1+.4)); hi=t0<=t<t0+2.3
+        lx=390 if side==0 else 1532; text(c,h,lx,ly,46,col,'b','r' if side==0 else 'l',a); text(c,s1,lx,ly+42,34,INK,'m','r' if side==0 else 'l',a)
+        line(c,[(lx+(12 if side==0 else -10),ly-12),(X(pt[0]),Y(pt[1]))],col,4,a); c.drawCircle(X(pt[0]),Y(pt[1]),10,P(col,a=a))
+        if hi: c.drawCircle(X(pt[0]),Y(pt[1]),22+4*math.sin(t*7),P(col,5,a))
+    a=ramp(t,14.2,14.7)
+    for s in(-1,1): arrow(c,X(320+s*345)+s*60,Y(135),X(320+s*345)-s*4,Y(135),INK,10,a)
+    card(c,'One sarcomere','Its parts are proteins: big molecules that do jobs',CRIM,ramp(t,.3,.8))
+    caps(c,t,[(1.2,3.5,'Walls at each end, shared with the next link.'),(3.7,5.9,'Ropes of actin, tied to the walls.'),(6.1,8.3,'Between them, bundles of myosin.'),(8.5,10.5,'Myosin’s heads are the motors. They point away from the middle.'),(10.7,12.9,'And calcium, the “go” message, locked in its store.'),(13.2,17.5,'Nothing shrinks. The ropes slide inward, and the walls follow.')])
+def s_lock(c,t):
+    bg(c); x0,y0,u=216,236,2.06; X=lambda x:x0+x*u; Y=lambda y:y0+y*u; on=ramp(t,7.4,8.4); g=ramp(t,9.6,10.4); bind=ramp(t,5,6.9)
+    for i in range(14): c.drawCircle(X(62+i*46),Y(70),25*u,P(BEAD)); c.drawCircle(X(62+i*46),Y(70),25*u,P(GOLD,3))
+    for i in range(14): c.drawCircle(X(62+i*46),Y(80),6*u,P(INK))
+    a=ramp(t,2.6,3.1); yc=lerp(80,50,on); b=skia.Path(); b.moveTo(X(36),Y(yc))
+    for i in range(1,67): b.lineTo(X(36+i*10),Y(yc+2.5*math.sin(i*.9)))
+    c.drawPath(b,P(CABLE,20*u,a))
+    for m,x in enumerate((177,499)):
+        yy=lerp(34,20,on); c.drawRoundRect(skia.Rect.MakeLTRB(X(x-24),Y(yy-12),X(x+24),Y(yy+18)),13*u,13*u,P(LATCH,a=a))
+        for s in(-1,1):
+            k=ease(bind*1.3-.3*hs(m,s)); c.drawCircle(X(lerp(x+s*70,x+s*10,k)),Y(lerp(-60,yy+3,k)),7.5*u,P(0xFFFFFFFF,a=ramp(t,4.9,5.1))); c.drawCircle(X(lerp(x+s*70,x+s*10,k)),Y(lerp(-60,yy+3,k)),6*u,P(CA,a=ramp(t,4.9,5.1)))
+    line(c,[(X(40),Y(212)),(X(680),Y(212))],CRIM,14*u)
+    for i,x in enumerate((108,246,384,522,614)):
+        k=ease(g*1.6-.15*i) if g>0 else 0; top=lerp(150+2*math.sin(t*3+i),101,k); line(c,[(X(x+26),Y(207)),(X(x+8),Y(top+12))],CRIM,8*u); c.drawOval(skia.Rect.MakeLTRB(X(x-13),Y(top-10),X(x+13),Y(top+24)),P(CRIM))
+    lx=216
+    for t0,col,s in((1.2,BEAD,'actin'),(1.2,INK,'gripping spots'),(1.2,CRIM,'myosin heads'),(2.8,CABLE,'cable: tropomyosin'),(2.8,LATCH,'latch: troponin'),(5,CA,'calcium')): 
+        a=ramp(t,t0,t0+.4); c.drawCircle(lx+12,808,12,P(col,a=a)); lx+=36+text(c,s,lx+34,820,34,INK,'m',a=a)+34
+    card(c,'The lock','At rest, a cable covers the gripping spots on actin',CRIM,ramp(t,.3,.8))
+    caps(c,t,[(1.2,4.7,'The heads are ready, but the spots are covered.'),(4.9,7.2,'Calcium arrives and binds to the latch.'),(7.4,9.3,'The cable shifts aside.'),(9.5,13.5,'Now the heads can grip. Calcium unlocks. It does not pull.')])
+def s_pull(c,t):
+    bg(c); x0,y0,u=70,262,1.72; X=lambda x:x0+x*u; Y=lambda y:y0+y*u; gr=ramp(t,4.9,5.4); pl=ramp(t,8.2,9.2); lg=ramp(t,11.7,12.2); rc=ramp(t,13.2,14)
+    for i in range(0,16):
+        x=40+i*46-46*pl
+        if 20<x<680: c.drawCircle(X(x),Y(62),24*u,P(0xFFF0913A if i==9 else BEAD)); c.drawCircle(X(x),Y(62),24*u,P(GOLD,3)); c.drawCircle(X(x),Y(76),6*u,P(INK))
+    hx=lerp(lerp(454,408,pl),454,rc); hy=lerp(lerp(126,104,gr),126,lg); line(c,[(X(431),Y(216)),(X(hx+lerp(lerp(-4,4,pl),-4,rc)),Y(hy+18))],CRIM,12*u); line(c,[(X(40),Y(222)),(X(680),Y(222))],CRIM,18*u); c.drawOval(skia.Rect.MakeLTRB(X(hx-24),Y(hy-21),X(hx+24),Y(hy+21)),P(CRIM))
+    def tag(x,y,s,col,a):
+        wd=skia.Font(tf['b'],32).measureText(s); c.drawRoundRect(skia.Rect.MakeXYWH(x,y-34,wd+40,50),25,25,P(col,a=a)); text(c,s,x+20,y,32,0xFFFFFFFF,'b',a=a)
+    d=ramp(t,8,9.2); tag(X(488),Y(132),'split fuel',INK,ramp(t,1.5,2)*(1-ramp(t,8,8.6))); tag(X(450)+60*d,Y(132),'fuel fragment leaves',COP,ramp(t,8.1,8.5)*(1-ramp(t,10.8,11.3))); tag(X(446),Y(132),'new ATP',CA,ramp(t,11.6,12)*(1-ramp(t,13.2,13.6))); tag(X(488),Y(132),'split fuel',INK,ramp(t,13.6,14))
+    text(c,'actin',X(40),Y(118),40,GOLD,'b'); text(c,'myosin',X(40),Y(200),40,CRIM,'b'); a=ramp(t,1.2,1.7); arrow(c,X(160),Y(154),X(44),Y(154),INK,6,a); text(c,'to the middle',X(172),Y(160),34,INK,'m',a=a)
+    for i,(t0,h,s1) in enumerate(((1.4,'Reach','Splitting fuel cocks the head'),(4.9,'Grip','It attaches to an open spot'),(8,'Pull','It swings and drags the rope'),(11.5,'Let go','Fresh fuel makes it release'))):
+        a=ramp(t,t0,t0+.4); nx=(4.9,8,11.5,14.6)[i]; act=t0<=t<nx; y=330+i*112; c.drawCircle(1330,y-14,28,P(CRIM if act else 0xFFD9A3B6,a=a)); text(c,str(i+1),1330,y,36,0xFFFFFFFF,'b','c',a); text(c,h,1380,y,46,CRIM if act else INK,'b',a=a); text(c,s1,1380,y+44,34,INK,'m',a=a)
+    a=ramp(t,15,15.5); text(c,'One pull: about 6 millionths of a millimeter, and 6 trillionths of a newton.',X(40),822,40,INK,'m',a=a)
+    card(c,'The pull','What one myosin head does, over and over',CRIM,ramp(t,.3,.8))
+    caps(c,t,[(1.4,4.7,'ATP is the cell’s fuel. Splitting it cocks the head like a spring.'),(4.9,7.8,'The head grips the rope.'),(8,11.3,'The spring lets go. The rope moves one step.'),(11.5,14.7,'Without fresh fuel, the head would stay stuck.'),(15,19,'So force needs huge numbers: hundreds of trillions of heads, pulling together.')])
+def s_why(c,t):
+    bg(c); x0,x1=150,1770; X=lambda ms:lerp(x0,x1,ms/200); a=ramp(t,1,1.5); c.drawRoundRect(skia.Rect.MakeLTRB(x0,262,x1,318),12,12,P(0xFFF3C6D5,a=a)); c.drawRect(skia.Rect.MakeLTRB(x0,262,X(1.5),318),P(CA,a=ramp(t,2.2,2.6)))
+    text(c,'T = 0.2 s = 200 milliseconds (ms)',(x0+x1)/2,303,42,CRIM,'b','c',a); q=ramp(t,2.2,2.6); line(c,[(X(.75),324),(X(.75),352)],CA,4,q); text(c,'calcium release: 1 to 2 ms (measured in mice)',x0,388,36,CA,'m',a=q)
+    for i,(t0,h,s1) in enumerate(((5.2,'Call up fibers','nerves switch on group after group'),(7.9,'Find a grip','heads attach a few at a time'),(10.4,'Stretch the tendon','it gives before it passes on the pull'))):
+        a=ramp(t,t0,t0+.5); x=150+i*555; k=ramp(t,t0+.4,t0+4)
+        if a<=0: continue
+        c.saveLayerAlpha(None,int(255*a)); r=skia.Rect.MakeXYWH(x,430,510,270); c.drawRoundRect(r,24,24,P(PANEL)); c.drawRoundRect(r,24,24,P(LINE,5))
+        if i==0:
+            for m in range(24): 
+                cx,cy=x+75+(m%8)*52,505+(m//8)*62; lit=hs(m//3,7)*.9<k*1.0; c.drawCircle(cx,cy,23,P(CRIM if lit else 0xFFEBD3DA))
+        elif i==1:
+            line(c,[(x+40,470),(x+470,470)],GOLD,12); line(c,[(x+40,660),(x+470,660)],CRIM,26)
+            for m in range(8): on=hs(m,3)<k; hx=x+70+m*52; top=490 if on else 560+5*math.sin(t*5+m); line(c,[(hx+20,655),(hx,top+12)],CRIM,13); c.drawOval(skia.Rect.MakeLTRB(hx-17,top-12,hx+17,top+30),P(CRIM))
+        else:
+            e=lerp(300,410,k); n=14; pts=[(x+50,565)]+[(x+50+e*(.12+.76*j/n),565+(38 if j%2 else -38)*(1-.35*k)*(0 if j in(0,n) else 1)) for j in range(n+1)]+[(x+50+e,565)]; line(c,pts,0xFF8A8FA0,10); c.drawCircle(x+50,565,16,P(INK)); arrow(c,x+50+e-20,565,x+50+e+40,565,CRIM,14)
+        c.restore(); text(c,h,x+255,755,44,INK,'b','c',a); text(c,s1,x+255,800,31,INK,'m','c',a)
+    card(c,'Why is T so long?','Calcium is not the slow part',CRIM,ramp(t,.3,.8))
+    caps(c,t,[(1.2,4.9,'Calcium floods in almost at once. That is under 1% of T.'),(5.2,7.7,'The rest: calling up enough fibers,'),(7.9,10.2,'letting the heads find their grip,'),(10.4,13,'and stretching the springy tendon.'),(13.3,18,'With age, fast fibers shrink and dwindle. Their motors seem to stay fast.')])
 def s_muscle(c,t):
-    bg(c); ca=ramp(t,2.6,4.6); f=max(0,min(1,(t-5)/7)); r=skia.Rect.MakeXYWH(110,250,720,400); micro(c,r,f,ca,t)
-    c.drawCircle(130,700,9,P(0xFF1976D2)); text(c,'calcium',150,712,34,INK,'m'); line(c,[(318,700),(350,700)],CRIM,14); text(c,'myosin',366,712,34,INK,'m'); line(c,[(520,700),(556,700)],GOLD,8); text(c,'actin',572,712,34,INK,'m')
+    bg(c); ca=ramp(t,2.8,3.1); f=max(0,min(1,(t-4)/8)); sarco(c,110,270,1.125,ca,.55*f,13*f,t)
+    c.drawCircle(130,640,9,P(0xFF1976D2)); text(c,'calcium',150,652,34,INK,'m'); line(c,[(318,640),(350,640)],CRIM,14); text(c,'myosin',366,652,34,INK,'m'); line(c,[(520,640),(556,640)],GOLD,8); text(c,'actin',572,652,34,INK,'m')
     g=(980,290,1720,590); axes(c,g,'time','foot pressure p',ramp(t,.8,1.2)); a=ramp(t,.8,1.2); X=lambda s:g[0]+s/.5*740
-    yb=g[3]-.85*300; line(c,[(g[0],yb),(g[2],yb)],GOLD,5,a,(16,12)); eq(c,'b',g[2]+14,yb+16,54,a); u=.15*ramp(t,1.5,5) if t<5 else .15+.2*f if t<12 else .35+.13*ramp(t,12,13)
+    yb=g[3]-.85*300; line(c,[(g[0],yb),(g[2],yb)],GOLD,5,a,(16,12)); eq(c,'b',g[2]+14,yb+16,54,a); u=.15*ramp(t,1.3,2.8) if t<4 else .15+.2*f if t<12 else .35+.13*ramp(t,12,13)
     plot(c,g,lambda s:.85*max(0,min(1,(s-.15)/.2)),.5,1,u,COP,a,8); dim(c,X(0),X(.15),g[3]+30,'τ',TEAL,ramp(t,4.6,5),50); dim(c,X(.15),X(.35),g[3]+30,'T',CRIM,ramp(t,5.5,6),50)
     a=ramp(t,15.4,16); eq(c,r'ξ_{\m{ankle}} = b · e^{−ωτ} · \f{1 − e^{−ωT}}{ωT}',940,775,60,a,True)
     a=ramp(t,13.2,13.7); wd=eq(c,r'ξ_{\m{ankle}}',110,772,50,a); text(c,'= the largest starting ξ₀',110+wd+14,770,34,INK,'m',a=a); text(c,'that your ankle can still pull back',110,818,34,INK,'m',a=a)
     card(c,'Force rise time, T','Time for the muscle to build full force',CRIM,ramp(t,.3,.8))
-    caps(c,t,[(1.4,4.8,'The nerve signal releases calcium inside the muscle fiber.'),(5.1,9,'Calcium lets myosin grip actin and pull.'),(9.3,13.1,'Pull by pull, force builds, and p slides toward the toes.'),(13.3,15.3,'Together, these set your ankle’s limit.'),(15.5,18.6,'Three things set it: foot, nerve delay and muscle speed.'),(18.8,22.5,'Example: b = 10 cm, τ = 0.15 s and T = 0.2 s give about 4.6 cm.')])
+    caps(c,t,[(1.2,3.9,'The signal arrives after τ, and calcium floods in at once.'),(4.2,9,'Heads grip and pull, in more and more fibers.'),(9.3,13.1,'Pull by pull, force builds, and p slides toward the toes.'),(13.3,15.3,'Together, these set your ankle’s limit.'),(15.5,18.6,'Three things set it: foot, nerve delay and muscle speed.'),(18.8,22.5,'Example: b = 10 cm, τ = 0.15 s and T = 0.2 s give about 4.6 cm.')])
 def s_step2(c,t):
     bg(c); X=260; u=max(0,min(.5,(t-2)/11)) if t<7.5 else .5+.0*(t) if t<14.5 else .5+(t-14.5)/3.2
     q,p,cg=stepper(c,X,u,.5,SQ); wind(c,X,t-1.6)
@@ -342,7 +428,7 @@ def s_end2(c,t):
         a=ramp(t,1.2+i*1.5,1.7+i*1.5); y=325+i*125; eq(c,e,780,y,58,a); note(c,s,1400,y-4,a,31)
     a=ramp(t,6,6.5); note(c,'Assumes a point mass, constant CG height, small angles and a single step.',640,715,a,32); note(c,'Numbers are illustrative, and feet are drawn oversized. Not medical advice.',640,760,a,32); note(c,'Capture point: Pratt 2006. Also called extrapolated center of mass: Hof 2005.',640,805,a,32)
     caps(c,t,[(6,12,'Slow the clock, or reach farther. That is balance.')])
-SC2=[('title',title,6),('pend',s_pend,13.5),('ruler',s_ruler,25),('force',s_force,24),('grow',s_grow,14),('xi',s_xi,14),('deriv',s_deriv,31.5),('ankle',s_ankle,18),('tau',s_tau,20),('muscle',s_muscle,22.5),('step',s_step2,20),('split',s_split2,12),('map',s_map,18),('risk',s_risk,24),('help',s_help2,13.6),('end',s_end2,12)]
+SC2=[('title',title,6),('pend',s_pend,13.5),('ruler',s_ruler,25),('force',s_force,24),('grow',s_grow,14),('xi',s_xi,14),('deriv',s_deriv,31.5),('ankle',s_ankle,18),('tau',s_tau,20),('zoom',s_zoom,11.8),('parts',s_parts,17.8),('lock',s_lock,13.8),('pull',s_pull,19.2),('muscle',s_muscle,22.5),('why',s_why,18.2),('step',s_step2,20),('split',s_split2,12),('map',s_map,18),('risk',s_risk,24),('help',s_help2,13.6),('end',s_end2,12)]
 F0.SC[:]=SC2
 if __name__=='__main__':
     os.makedirs('sci/out',exist_ok=True)

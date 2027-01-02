@@ -15,11 +15,11 @@ Click a preview to play the film with sound.
 No equations. An animated person acts out balance, the push, reaction time and the catching step.
 [Play](https://az9713.github.io/science-of-staying-upright/docs/#the-race-to-stay-upright) · [Video file](docs/videos/the-race-to-stay-upright.mp4)
 
-### 2. The physics of staying upright (4 min 48 s, for science students)
+### 2. The physics of staying upright (6 min 9 s, for science students)
 
 [![Deriving how the capture point moves, step by step](docs/previews/the-physics-of-staying-upright.gif)](https://az9713.github.io/science-of-staying-upright/docs/#the-physics-of-staying-upright)
 
-The same story with symbols, derivations, nerve and muscle physiology, and fall risk.
+The same story with symbols, derivations, the biology of muscle down to single molecules (from 2:46), and fall risk.
 [Play](https://az9713.github.io/science-of-staying-upright/docs/#the-physics-of-staying-upright) · [Video file](docs/videos/the-physics-of-staying-upright.mp4)
 
 ## Read the science and the math
@@ -91,6 +91,7 @@ src/build_films.sh
 | `index.html` | Sends visitors of the site root to `docs/` |
 | `docs/index.html` | Landing page with both films and all demos |
 | `docs/science.html` | Physics, physiology and full proofs, in one self-contained file |
+| `docs/biology.html` | How muscle works, from zero, with interactive figures |
 | `docs/demos/` | Six interactive pages, no build step |
 | `docs/videos/` | Both films, 1080p MP4 |
 | `src/film_general.py`, `src/film_science.py` | Code that draws the films, frame by frame |
